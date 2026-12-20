@@ -1,0 +1,428 @@
+<!doctype html><html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style><title>Hikmatulla Aktamdjonov</title>
+<meta name="claude:search" content="Bilingual (Uzbek and English) personal portfolio website of a young web developer who also loves math and English. Has a hero with a live sine-wave graph with sliders, an about section, interests, sample projects and a contact section. Bright, bold style with a graph-paper background.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&family=Unbounded:wght@500;700;900&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: graph-paper page, big wide display type, hard-shadow panels, one live math plot in the hero */
+:root {
+  --bg: #f4f6ff;
+  --surface: #ffffff;
+  --ink: #0f1235;
+  --muted: #4b5080;
+  --line: #d5daf5;
+  --accent: #2d3bff;
+  --accent-ink: #ffffff;
+  --sun: #ffc81e;
+  --hot: #ff4d5e;
+  --mint: #12b886;
+  --shadow: #0f1235;
+  --font-display: "Unbounded", "Arial Black", system-ui, sans-serif;
+  --font-body: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0b0e2b; --surface: #141842; --ink: #f2f4ff; --muted: #a9aed9; --line: #262b63;
+    --accent: #7b87ff; --accent-ink: #0b0e2b; --sun: #ffd447; --hot: #ff6b7a; --mint: #3fd9a8; --shadow: #000000;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0b0e2b; --surface: #141842; --ink: #f2f4ff; --muted: #a9aed9; --line: #262b63;
+  --accent: #7b87ff; --accent-ink: #0b0e2b; --sun: #ffd447; --hot: #ff6b7a; --mint: #3fd9a8; --shadow: #000000;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 40px 40px;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.6;
+  padding-block: 0;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 1080px; margin: 0 auto; }
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.12; margin: 0; text-wrap: balance; }
+p { margin: 0; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+
+/* Header */
+.top {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px;
+  padding-block: 14px;
+  background: var(--bg);
+  border-bottom: 2px solid var(--ink);
+  margin-inline: calc(-1 * max(16px, env(safe-area-inset-left, 0px)));
+  padding-inline: max(16px, env(safe-area-inset-left, 0px));
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+.logo { font-family: var(--font-display); font-weight: 900; font-size: 1.05rem; text-decoration: none; display: flex; align-items: center; gap: 8px; }
+.logo i { width: 14px; height: 14px; background: var(--hot); border-radius: 50%; display: inline-block; }
+nav { display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: center; }
+nav a { text-decoration: none; font-weight: 700; font-size: 0.95rem; }
+nav a:hover { color: var(--accent); }
+.lang { display: inline-flex; border: 2px solid var(--ink); border-radius: 999px; overflow: hidden; }
+.lang button {
+  font: 700 0.8rem var(--font-mono); background: transparent; color: var(--ink);
+  border: 0; padding: 6px 12px; cursor: pointer;
+}
+.lang button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+
+/* Hero */
+.hero { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 40px; align-items: center; padding-block: 56px 64px; }
+.hero > * { min-width: 0; }
+.eyebrow { font-family: var(--font-mono); font-size: 0.85rem; color: var(--muted); display: inline-flex; gap: 8px; align-items: center; margin-bottom: 18px; }
+.eyebrow b { background: var(--sun); color: #0f1235; padding: 2px 8px; border-radius: 4px; font-weight: 500; }
+.hero h1 { font-size: clamp(2rem, 5.4vw, 3.6rem); font-weight: 900; letter-spacing: -0.02em; }
+.hero h1 mark { background: var(--sun); color: #0f1235; padding: 0 0.15em; border-radius: 6px; }
+.lead { margin-top: 20px; max-width: 46ch; font-size: 1.1rem; color: var(--muted); }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.btn {
+  display: inline-block; text-decoration: none; font-weight: 800; font-size: 0.98rem;
+  padding: 12px 22px; border: 2px solid var(--ink); border-radius: 12px;
+  background: var(--accent); color: var(--accent-ink);
+  box-shadow: 4px 4px 0 var(--shadow); transition: transform .12s, box-shadow .12s;
+}
+.btn.alt { background: var(--surface); color: var(--ink); }
+.btn:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--shadow); }
+.btn:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--shadow); }
+
+.plot {
+  background: var(--surface); border: 2px solid var(--ink); border-radius: 18px;
+  box-shadow: 8px 8px 0 var(--sun); padding: 16px;
+}
+.plot canvas { width: 100%; height: 220px; display: block; border-radius: 10px; }
+.formula { font-family: var(--font-mono); font-size: 1.05rem; margin: 12px 0 4px; display: flex; flex-wrap: wrap; gap: 4px 12px; justify-content: space-between; }
+.formula span:last-child { color: var(--accent); }
+.sliders { display: grid; gap: 8px; margin-top: 8px; }
+.sliders label { display: grid; grid-template-columns: 2.2rem 1fr 2.6rem; align-items: center; gap: 10px; font-family: var(--font-mono); font-size: 0.9rem; }
+.sliders output { text-align: right; }
+input[type="range"] { width: 100%; accent-color: var(--accent); }
+.plot small { display: block; color: var(--muted); font-size: 0.85rem; margin-top: 10px; }
+
+/* Sections */
+section { padding-block: 56px; border-top: 2px solid var(--ink); scroll-margin-top: 70px; }
+.label { font-family: var(--font-mono); font-size: 0.85rem; color: var(--muted); margin-bottom: 10px; display: block; }
+h2 { font-size: clamp(1.6rem, 3.6vw, 2.4rem); font-weight: 900; letter-spacing: -0.01em; }
+.about { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 40px; }
+.about > * { min-width: 0; }
+.about p + p { margin-top: 14px; }
+.about p { max-width: 62ch; }
+
+.interests { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 32px; }
+.interests > * { min-width: 0; }
+.int { background: var(--surface); border: 2px solid var(--ink); border-radius: 16px; padding: 22px; box-shadow: 5px 5px 0 var(--c); }
+.int h3 { font-size: 1.15rem; margin-bottom: 12px; display: flex; align-items: center; gap: 10px; }
+.int h3 i { font-style: normal; font-family: var(--font-mono); background: var(--c); color: #0f1235; border-radius: 8px; padding: 2px 8px; font-size: 0.95rem; }
+.int p { color: var(--muted); font-size: 0.97rem; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.chips span { font-family: var(--font-mono); font-size: 0.8rem; border: 1.5px solid var(--ink); border-radius: 999px; padding: 3px 11px; }
+
+.projects { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 32px; }
+.projects > * { min-width: 0; }
+.proj { background: var(--surface); border: 2px solid var(--ink); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; }
+.proj .art { height: 120px; display: grid; place-items: center; font-family: var(--font-display); font-weight: 900; font-size: 2rem; color: #0f1235; border-bottom: 2px solid var(--ink); }
+.proj .body { padding: 18px 20px 22px; display: grid; gap: 8px; }
+.proj h3 { font-size: 1.05rem; }
+.proj p { color: var(--muted); font-size: 0.95rem; }
+.tag { font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted); }
+
+.contact { text-align: left; }
+.contact p { max-width: 52ch; margin-top: 14px; color: var(--muted); }
+.mail { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 24px; }
+.mail code { font-family: var(--font-mono); font-size: 1rem; background: var(--surface); border: 2px solid var(--ink); border-radius: 10px; padding: 10px 14px; user-select: all; overflow-wrap: anywhere; }
+.btn.copy { cursor: pointer; font-family: inherit; }
+footer { border-top: 2px solid var(--ink); padding-block: 22px 28px; font-family: var(--font-mono); font-size: 0.82rem; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 20px; }
+
+@media (max-width: 860px) {
+  .hero, .about { grid-template-columns: 1fr; gap: 32px; }
+  .interests, .projects { grid-template-columns: 1fr; }
+  .hero { padding-block: 40px 48px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn { transition: none; } }
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <a class="logo" href="#home"><i></i><span data-i="brand">Hikmatulla</span></a>
+    <nav>
+      <a href="#about" data-i="nav_about">Men haqimda</a>
+      <a href="#interests" data-i="nav_int">Qiziqishlar</a>
+      <a href="#projects" data-i="nav_proj">Loyihalar</a>
+      <a href="#contact" data-i="nav_contact">Aloqa</a>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" id="btn-uz" aria-pressed="true">UZ</button>
+        <button type="button" id="btn-en" aria-pressed="false">EN</button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="home">
+    <div class="hero">
+      <div>
+        <div class="eyebrow"><b>2026</b><span data-i="eyebrow">Shaxsiy portfolio</span></div>
+        <h1><span data-i="h1a">Men sayt yarataman,</span> <mark data-i="h1b">masalalar yechaman.</mark></h1>
+        <p class="lead" data-i="lead">Salom! Men veb-saytlar yaratishni, matematikani va ingliz tilini yaxshi ko'raman. Bu yerda o'z ishlarim va qiziqishlarimni to'play boraman.</p>
+        <div class="cta">
+          <a class="btn" href="#projects" data-i="cta1">Loyihalarni ko'rish</a>
+          <a class="btn alt" href="#contact" data-i="cta2">Bog'lanish</a>
+        </div>
+      </div>
+
+      <div class="plot" aria-label="Interactive sine graph">
+        <canvas id="cv" role="img" aria-label="Graph of y = A sin(Bx)"></canvas>
+        <div class="formula"><span>y = A · sin(B · x)</span><span id="fv">y = 2 · sin(1 · x)</span></div>
+        <div class="sliders">
+          <label for="ra">A <input id="ra" type="range" min="0.5" max="3" step="0.1" value="2"><output id="oa">2.0</output></label>
+          <label for="rb">B <input id="rb" type="range" min="0.5" max="4" step="0.1" value="1"><output id="ob">1.0</output></label>
+        </div>
+        <small data-i="plot_note">Slayderlarni siljiting va to'lqin qanday o'zgarishini ko'ring.</small>
+      </div>
+    </div>
+
+    <section id="about" class="about">
+      <div>
+        <span class="label">/ about</span>
+        <h2 data-i="about_h">Men haqimda</h2>
+      </div>
+      <div>
+        <p data-i="about_p1">Men 7-sinfda o'qiyman va kodlash orqali o'z g'oyalarimni haqiqiy sahifalarga aylantirishni o'rganyapman. HTML, CSS va JavaScript bilan tajriba qilish menga eng ko'p yoqadi.</p>
+        <p data-i="about_p2">Matematika menga mantiqiy fikrlashni o'rgatadi, ingliz tili esa dunyo bo'yicha yangi bilim va dasturlash manbalariga yo'l ochadi. Ikkalasi ham veb-dasturlashda juda asqotadi.</p>
+      </div>
+    </section>
+
+    <section id="interests">
+      <span class="label">/ interests</span>
+      <h2 data-i="int_h">Nimalarga qiziqaman</h2>
+      <div class="interests">
+        <article class="int" style="--c: var(--accent)">
+          <h3><i>&lt;/&gt;</i><span data-i="i1_h">Veb-dasturlash</span></h3>
+          <p data-i="i1_p">Sahifalarni noldan yozaman, dizayn va animatsiyalar bilan sinab ko'raman.</p>
+          <div class="chips"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+        </article>
+        <article class="int" style="--c: var(--sun)">
+          <h3><i>∑</i><span data-i="i2_h">Matematika</span></h3>
+          <p data-i="i2_p">Masalalar yechish, grafiklar chizish va qonuniyatlarni izlash menga yoqadi.</p>
+          <div class="chips"><span data-i="i2_c1">algebra</span><span data-i="i2_c2">geometriya</span><span data-i="i2_c3">mantiq</span></div>
+        </article>
+        <article class="int" style="--c: var(--hot)">
+          <h3><i>Aa</i><span data-i="i3_h">Ingliz tili</span></h3>
+          <p data-i="i3_p">So'zlashish, o'qish va yozishni mashq qilaman, shu bilan saytlarim ikki tilda ishlaydi.</p>
+          <div class="chips"><span>speaking</span><span>reading</span><span>writing</span></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="projects">
+      <span class="label">/ projects</span>
+      <h2 data-i="proj_h">Loyihalar</h2>
+      <div class="projects">
+        <article class="proj">
+          <div class="art" style="background: var(--sun)">f(x)</div>
+          <div class="body">
+            <span class="tag" data-i="sample">Namuna loyiha</span>
+            <h3 data-i="p1_h">Grafik chizuvchi</h3>
+            <p data-i="p1_p">Funksiya formulasini kiritsangiz, grafigini chizib beradigan sahifa.</p>
+          </div>
+        </article>
+        <article class="proj">
+          <div class="art" style="background: var(--hot)">A→B</div>
+          <div class="body">
+            <span class="tag" data-i="sample">Namuna loyiha</span>
+            <h3 data-i="p2_h">So'z kartochkalari</h3>
+            <p data-i="p2_p">Inglizcha so'zlarni yodlash uchun o'giriladigan kartochkalar.</p>
+          </div>
+        </article>
+        <article class="proj">
+          <div class="art" style="background: var(--mint)">{ }</div>
+          <div class="body">
+            <span class="tag" data-i="live">Tayyor</span>
+            <h3 data-i="p3_h">Shu portfolio sayt</h3>
+            <p data-i="p3_p">Ikki tilli, yorqin dizaynli va mobil qurilmalarga moslashgan birinchi saytim.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact" class="contact">
+      <span class="label">/ contact</span>
+      <h2 data-i="c_h">Birgalikda biror narsa yaratamizmi?</h2>
+      <p data-i="c_p">G'oyangiz bo'lsa yoki savolingiz bo'lsa, yozing. Quyidagi manzil namuna sifatida qo'yilgan, uni o'zingizning manzilingizga almashtiring.</p>
+      <div class="mail">
+        <code id="mail">ismingiz@example.com</code>
+        <button class="btn copy" type="button" id="copy" data-i="copy">Nusxalash</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>© 2026 <span data-i="name">Hikmatulla Aktamdjonov</span></span>
+    <span data-i="foot">HTML, CSS va JavaScript bilan yasalgan</span>
+  </footer>
+</div>
+
+<script>
+(function () {
+  var T = {
+    uz: {
+      brand: "Hikmatulla", nav_about: "Men haqimda", nav_int: "Qiziqishlar", nav_proj: "Loyihalar", nav_contact: "Aloqa",
+      eyebrow: "Shaxsiy portfolio",
+      h1a: "Men sayt yarataman,", h1b: "masalalar yechaman.",
+      lead: "Salom! Men veb-saytlar yaratishni, matematikani va ingliz tilini yaxshi ko'raman. Bu yerda o'z ishlarim va qiziqishlarimni to'play boraman.",
+      cta1: "Loyihalarni ko'rish", cta2: "Bog'lanish",
+      plot_note: "Slayderlarni siljiting va to'lqin qanday o'zgarishini ko'ring.",
+      about_h: "Men haqimda",
+      about_p1: "Men 7-sinfda o'qiyman va kodlash orqali o'z g'oyalarimni haqiqiy sahifalarga aylantirishni o'rganyapman. HTML, CSS va JavaScript bilan tajriba qilish menga eng ko'p yoqadi.",
+      about_p2: "Matematika menga mantiqiy fikrlashni o'rgatadi, ingliz tili esa dunyo bo'yicha yangi bilim va dasturlash manbalariga yo'l ochadi. Ikkalasi ham veb-dasturlashda juda asqotadi.",
+      int_h: "Nimalarga qiziqaman",
+      i1_h: "Veb-dasturlash", i1_p: "Sahifalarni noldan yozaman, dizayn va animatsiyalar bilan sinab ko'raman.",
+      i2_h: "Matematika", i2_p: "Masalalar yechish, grafiklar chizish va qonuniyatlarni izlash menga yoqadi.",
+      i2_c1: "algebra", i2_c2: "geometriya", i2_c3: "mantiq",
+      i3_h: "Ingliz tili", i3_p: "So'zlashish, o'qish va yozishni mashq qilaman, shu bilan saytlarim ikki tilda ishlaydi.",
+      proj_h: "Loyihalar", sample: "Namuna loyiha", live: "Tayyor",
+      p1_h: "Grafik chizuvchi", p1_p: "Funksiya formulasini kiritsangiz, grafigini chizib beradigan sahifa.",
+      p2_h: "So'z kartochkalari", p2_p: "Inglizcha so'zlarni yodlash uchun o'giriladigan kartochkalar.",
+      p3_h: "Shu portfolio sayt", p3_p: "Ikki tilli, yorqin dizaynli va mobil qurilmalarga moslashgan birinchi saytim.",
+      c_h: "Birgalikda biror narsa yaratamizmi?",
+      c_p: "G'oyangiz bo'lsa yoki savolingiz bo'lsa, yozing. Quyidagi manzil namuna sifatida qo'yilgan, uni o'zingizning manzilingizga almashtiring.",
+      copy: "Nusxalash", copied: "Nusxalandi", name: "Hikmatulla Aktamdjonov", foot: "HTML, CSS va JavaScript bilan yasalgan"
+    },
+    en: {
+      brand: "Hikmatulla", nav_about: "About", nav_int: "Interests", nav_proj: "Projects", nav_contact: "Contact",
+      eyebrow: "Personal portfolio",
+      h1a: "I build websites,", h1b: "I solve problems.",
+      lead: "Hi! I love building websites, math and English. This is where I collect my work and the things I care about.",
+      cta1: "See my projects", cta2: "Get in touch",
+      plot_note: "Move the sliders and watch how the wave changes.",
+      about_h: "About me",
+      about_p1: "I'm a 7th grader learning to turn my ideas into real web pages with code. Experimenting with HTML, CSS and JavaScript is what I enjoy most.",
+      about_p2: "Math teaches me to think logically, and English opens the door to knowledge and programming resources from all over the world. Both help a lot in web development.",
+      int_h: "What I'm into",
+      i1_h: "Web development", i1_p: "I write pages from scratch and try out design and animation.",
+      i2_h: "Math", i2_p: "I like solving problems, drawing graphs and hunting for patterns.",
+      i2_c1: "algebra", i2_c2: "geometry", i2_c3: "logic",
+      i3_h: "English", i3_p: "I practice speaking, reading and writing, which is also why my sites work in two languages.",
+      proj_h: "Projects", sample: "Sample project", live: "Live",
+      p1_h: "Graph plotter", p1_p: "A page that draws the graph of any function you type in.",
+      p2_h: "Word flashcards", p2_p: "Flip cards for memorizing English vocabulary.",
+      p3_h: "This portfolio", p3_p: "My first site: bilingual, bright and built to work on phones.",
+      c_h: "Want to build something together?",
+      c_p: "If you have an idea or a question, write to me. The address below is a placeholder, so replace it with your own.",
+      copy: "Copy", copied: "Copied", name: "Hikmatulla Aktamdjonov", foot: "Built with HTML, CSS and JavaScript"
+    }
+  };
+
+  var lang = "uz";
+  try {
+    var saved = localStorage.getItem("lang");
+    if (saved === "uz" || saved === "en") lang = saved;
+    else if ((navigator.language || "").toLowerCase().indexOf("en") === 0) lang = "en";
+  } catch (e) {}
+
+  function setLang(l) {
+    lang = l;
+    document.documentElement.lang = l;
+    var nodes = document.querySelectorAll("[data-i]");
+    for (var i = 0; i < nodes.length; i++) {
+      var k = nodes[i].getAttribute("data-i");
+      if (T[l][k] != null) nodes[i].textContent = T[l][k];
+    }
+    document.getElementById("btn-uz").setAttribute("aria-pressed", String(l === "uz"));
+    document.getElementById("btn-en").setAttribute("aria-pressed", String(l === "en"));
+    try { localStorage.setItem("lang", l); } catch (e) {}
+  }
+  document.getElementById("btn-uz").addEventListener("click", function () { setLang("uz"); });
+  document.getElementById("btn-en").addEventListener("click", function () { setLang("en"); });
+  setLang(lang);
+
+  // Copy email
+  var copyBtn = document.getElementById("copy");
+  copyBtn.addEventListener("click", function () {
+    var mail = document.getElementById("mail");
+    var done = function () {
+      copyBtn.textContent = T[lang].copied;
+      setTimeout(function () { copyBtn.textContent = T[lang].copy; }, 1600);
+    };
+    var fallback = function () {
+      var r = document.createRange(); r.selectNodeContents(mail);
+      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+    };
+    try {
+      navigator.clipboard.writeText(mail.textContent).then(done, fallback);
+    } catch (e) { fallback(); }
+  });
+
+  // Sine plot
+  var cv = document.getElementById("cv");
+  var ctx = cv.getContext("2d");
+  var ra = document.getElementById("ra"), rb = document.getElementById("rb");
+  var oa = document.getElementById("oa"), ob = document.getElementById("ob");
+  var fv = document.getElementById("fv");
+
+  function css(name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
+
+  function draw() {
+    var A = parseFloat(ra.value), B = parseFloat(rb.value);
+    oa.textContent = A.toFixed(1); ob.textContent = B.toFixed(1);
+    fv.textContent = "y = " + A.toFixed(1) + " · sin(" + B.toFixed(1) + " · x)";
+
+    var dpr = window.devicePixelRatio || 1;
+    var w = cv.clientWidth, h = cv.clientHeight;
+    if (!w || !h) return;
+    cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+
+    var xr = 2 * Math.PI, yr = 3.4;          // visible range: x in [-2π, 2π], y in [-3.4, 3.4]
+    var sx = w / (2 * xr), sy = h / (2 * yr);
+    var ox = w / 2, oy = h / 2;
+    var line = css("--line"), ink = css("--ink"), acc = css("--accent"), hot = css("--hot");
+
+    ctx.lineWidth = 1; ctx.strokeStyle = line;
+    ctx.beginPath();
+    for (var gx = -6; gx <= 6; gx++) { var px = ox + gx * (Math.PI / 2) * sx / (Math.PI / 2) * (xr / 6) * (1); }
+    // grid every 1 unit
+    for (var x = -Math.floor(xr); x <= Math.floor(xr); x++) { ctx.moveTo(ox + x * sx, 0); ctx.lineTo(ox + x * sx, h); }
+    for (var y = -3; y <= 3; y++) { ctx.moveTo(0, oy - y * sy); ctx.lineTo(w, oy - y * sy); }
+    ctx.stroke();
+
+    ctx.lineWidth = 2; ctx.strokeStyle = ink;
+    ctx.beginPath(); ctx.moveTo(0, oy); ctx.lineTo(w, oy); ctx.moveTo(ox, 0); ctx.lineTo(ox, h); ctx.stroke();
+
+    // reference sin(x) in dashed
+    ctx.setLineDash([5, 5]); ctx.lineWidth = 2; ctx.strokeStyle = hot;
+    ctx.beginPath();
+    for (var i = 0; i <= w; i++) {
+      var xv = (i - ox) / sx, yv = Math.sin(xv);
+      if (i === 0) ctx.moveTo(i, oy - yv * sy); else ctx.lineTo(i, oy - yv * sy);
+    }
+    ctx.stroke(); ctx.setLineDash([]);
+
+    ctx.lineWidth = 3.5; ctx.lineJoin = "round"; ctx.strokeStyle = acc;
+    ctx.beginPath();
+    for (var j = 0; j <= w; j++) {
+      var xv2 = (j - ox) / sx, yv2 = A * Math.sin(B * xv2);
+      if (j === 0) ctx.moveTo(j, oy - yv2 * sy); else ctx.lineTo(j, oy - yv2 * sy);
+    }
+    ctx.stroke();
+  }
+  ra.addEventListener("input", draw);
+  rb.addEventListener("input", draw);
+  window.addEventListener("resize", draw);
+  try { window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", draw); } catch (e) {}
+  new MutationObserver(draw).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  draw();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
+})();
+</script>
+</body></html>
